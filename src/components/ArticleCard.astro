@@ -31,9 +31,5 @@ const publishedDate = article.publishedAt ?? article.createdAt;
       <time datetime={publishedDate}>{formatDate(publishedDate)}</time>
     </div>
     <h2>{article.title}</h2>
-    <p class={styles.updated}>更新日：{formatDate(article.updatedAt)}</p>
-    <span class={styles.arrow} aria-hidden="true">
-      ›
-    </span>
   </a>
 </article>

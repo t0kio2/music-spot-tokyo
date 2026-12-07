@@ -1,17 +1,12 @@
 .page {
   min-height: 100vh;
-  background-color: #010711;
-  background:
-    radial-gradient(circle at 15% 8%, #00d9ff18, transparent 24rem),
-    radial-gradient(circle at 85% 35%, #ff4fd812, transparent 28rem), linear-gradient(#0008, #0008),
-    repeating-linear-gradient(0deg, transparent 0 2.75rem, #0a2b3a55 2.75rem 2.83rem),
-    repeating-linear-gradient(
-      90deg,
-      transparent 0 7rem,
-      #0a2b3a44 7rem 7.08rem,
-      transparent 7.08rem 14rem
-    ),
-    #010711;
+  background-color: #061522;
+  background-image:
+    linear-gradient(#010711b8, #010711b8), url("/images/articles-brick-background.png");
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
 }
 
 .hero {
@@ -19,10 +14,8 @@
   isolation: isolate;
   overflow: hidden;
   padding: 3.2rem var(--content-gutter) 2.8rem;
-  border-bottom: 1px solid var(--border);
-  background:
-    linear-gradient(135deg, #010d1cdd, #031d2eee 55%, #100b28dd),
-    repeating-linear-gradient(0deg, transparent 0 3px, #00c7d508 4px 5px);
+  border-bottom: 1px solid var(--border-medium);
+  background: linear-gradient(#010711b8, #010711b8);
   text-align: center;
 }
 
@@ -32,39 +25,55 @@
   z-index: -1;
   content: "";
   opacity: 0.7;
-  background: repeating-linear-gradient(0deg, transparent 0 3px, #00c7d508 4px 5px);
-}
-
-.hero::after {
-  position: absolute;
-  inset: auto 8% 0;
-  z-index: -1;
-  height: 1px;
-  content: "";
-  background: linear-gradient(90deg, transparent, var(--pink), var(--cyan), transparent);
-  box-shadow: 0 0 18px var(--cyan);
-}
-
-.eyebrow {
-  color: var(--cyan);
-  font-family: "Caveat", cursive;
-  font-size: 1.1rem;
-  letter-spacing: 0.18em;
+  background: linear-gradient(180deg, #ffffff08, transparent 30%, #00000022);
 }
 
 .hero h1 {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.12em;
   margin-top: 0.4rem;
-  background: linear-gradient(90deg, #ff57dc, #fff 48%, #6befff);
-  background-clip: text;
-  font-size: clamp(2rem, 5vw, 3.8rem);
+  color: var(--text);
+  font-size: clamp(2.6rem, 6.4vw, 5.2rem);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.05em;
   line-height: 1.25;
-  -webkit-text-fill-color: transparent;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+  text-shadow:
+    0 2px 0 #000b,
+    0 0 6px #000;
+}
+
+.titleBrand {
+  color: #ff5bd9;
+  -webkit-text-stroke: 0.45px #ffb4ef;
+  text-shadow:
+    0 0 1px #fff,
+    0 0 5px #ff33d5,
+    0 0 12px #ff1fceaa;
+}
+
+.titleText {
+  color: #f5fbff;
+  font-weight: 400;
+  -webkit-text-stroke: 0.35px #dffaff;
+  text-shadow:
+    0 0 1px #fff,
+    0 0 5px #5eefff,
+    0 0 12px #00c7d588;
 }
 
 .hero > p:last-child {
+  position: relative;
+  z-index: 1;
   margin-top: 0.8rem;
   color: var(--muted);
   font-size: var(--font-md);
+  text-shadow: 0 1px 6px #000;
 }
 
 .waveform {
@@ -78,6 +87,7 @@
   align-items: center;
   height: 5.5rem;
   pointer-events: none;
+  opacity: 0.38;
 }
 
 .waveform::before {
@@ -101,23 +111,12 @@
   mask-image: linear-gradient(90deg, transparent, #000 12% 88%, transparent);
 }
 
-.waveformSideRight {
-  transform: none;
-}
-
 .waveformSide i {
   flex: 0 0 clamp(1px, 0.18vw, 3px);
   height: var(--bar-height);
   border-radius: 99px;
   background: linear-gradient(180deg, #e7ffff, var(--cyan));
   box-shadow: 0 0 7px #00d9ffcc;
-}
-
-.eyebrow,
-.hero h1,
-.hero > p:last-child {
-  position: relative;
-  z-index: 1;
 }
 
 .categories,
@@ -127,13 +126,15 @@
 }
 
 .categories {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: nowrap;
   gap: 0.75rem;
   padding-block: 1.5rem;
 }
 
 .categories a {
+  flex: 1 1 0;
+  min-width: 0;
   position: relative;
   display: flex;
   align-items: center;
@@ -141,9 +142,9 @@
   min-height: 5.2rem;
   padding: 0.85rem 0.7rem;
   overflow: hidden;
-  border: 1px solid var(--cyan);
+  border: 1px solid var(--border-medium);
   border-radius: var(--radius-sm);
-  background: linear-gradient(135deg, #031b2be6, #030817e6);
+  background: var(--surface-card-soft);
   color: var(--text);
   font-size: var(--font-md);
   font-weight: 600;
@@ -151,14 +152,6 @@
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease;
-}
-
-.categories a:nth-child(even) {
-  border-color: var(--pink);
-}
-
-.categories a:nth-child(3) {
-  border-color: #9a7cff;
 }
 
 .categories a::after {
@@ -179,22 +172,22 @@
   box-shadow: 0 0 18px #00c7d533;
 }
 
+.categories a > span:nth-child(2) {
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.categories a[aria-current="page"] {
+  color: #fff;
+  border-color: var(--cyan);
+  background: linear-gradient(135deg, #073044, #061827);
+  box-shadow: 0 0 18px #00c7d533;
+}
+
 .categoryNumber {
   color: var(--cyan);
   font-family: "Caveat", cursive;
   font-size: 1.6rem;
-  line-height: 1;
-}
-
-.categories a:nth-child(even) .categoryNumber {
-  color: var(--pink);
-}
-
-.categories a b {
-  margin-left: auto;
-  color: var(--gold);
-  font-size: 1.8rem;
-  font-weight: 400;
   line-height: 1;
 }
 
@@ -214,8 +207,8 @@
   flex: 1;
   height: 1px;
   content: "";
-  background: linear-gradient(90deg, var(--cyan), transparent);
-  box-shadow: 0 0 8px #00c7d566;
+  background: var(--border-medium);
+  box-shadow: 0 0 6px #00c7d533;
 }
 
 .sectionHeading h2 {
@@ -227,15 +220,6 @@
   color: var(--pink);
   font-size: 0.68rem;
   letter-spacing: 0.12em;
-}
-
-.sectionHeading a {
-  margin-left: auto;
-  color: var(--gold);
-  font-size: 0.72rem;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  white-space: nowrap;
 }
 
 .grid {
@@ -268,11 +252,12 @@
     height: 3.5rem;
   }
 
-  .waveformSide {
-    width: 25%;
+  .hero h1 {
+    gap: 0.05em;
+    font-size: clamp(2rem, 11vw, 3rem);
   }
-
   .categories {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     width: calc(100% - 1.4rem);
     gap: 0.5rem;
@@ -284,11 +269,6 @@
 
   .sectionHeading {
     flex-wrap: wrap;
-  }
-
-  .sectionHeading a {
-    width: 100%;
-    margin-left: 0;
   }
 
   .grid {
