@@ -1,0 +1,111 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+import { getArticleCategories, getArticles } from "../../lib/api";
+import styles from "./articles.module.css";
+
+const articles = await getArticles();
+const categories = await getArticleCategories();
+const waveformBars = [
+  8, 12, 18, 24, 32, 42, 56, 72, 88, 96, 78, 62, 48, 34, 22, 14, 10, 16, 26, 40, 58, 76, 90, 70, 52,
+  36, 24, 16, 10, 7,
+];
+---
+
+<Layout
+  useCmsContent={false}
+  title="MuSTの読みもの"
+  description="音楽をもっと楽しむためのヒントと、MuSTの日々をお届けします。"
+>
+  <div class={styles.page}>
+    <header class={styles.hero}>
+      <div class={styles.waveform} aria-hidden="true">
+        <div class={styles.waveformSide}>
+          {waveformBars.map((height) => (
+            <i style={`--bar-height: ${height}%`} />
+          ))}
+        </div>
+        <div class={styles.waveformSide}>
+          {[...waveformBars].reverse().map((height) => (
+            <i style={`--bar-height: ${height}%`} />
+          ))}
+        </div>
+      </div>
+      <h1>
+        <span class={styles.titleBrand}>MuST</span>
+        <span class={styles.titleText}>の読みもの</span>
+      </h1>
+      <p>音楽をもっと楽しむためのヒントと、MuSTの日々をお届けします。</p>
+    </header>
+
+    <nav class={styles.categories} aria-label="コラムカテゴリー">
+      <a href="/articles/" data-category-filter="" aria-current="page">
+        <span class={styles.categoryNumber}>ALL</span>
+        <span>すべての記事</span>
+      </a>
+      {categories.map((category, index) => (
+        <a
+          href={`/articles/?category=${encodeURIComponent(category.id)}`}
+          data-category-filter={category.id}
+        >
+          <span class={styles.categoryNumber}>{String(index + 1).padStart(2, "0")}</span>
+          <span>{category.name}</span>
+        </a>
+      ))}
+    </nav>
+
+    <section class={styles.list} aria-labelledby="latest-articles">
+      <div class={styles.sectionHeading}>
+        <h2 id="latest-articles">記事一覧</h2>
+        <span data-article-count>{articles.length} ARTICLES</span>
+      </div>
+      <div class={styles.grid} data-article-list>
+        {articles.map((article) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+      {articles.length === 0 && <p class={styles.empty}>現在公開されている記事はありません。</p>}
+      <p class={styles.empty} data-article-filter-empty hidden>
+        このカテゴリーの記事はありません。
+      </p>
+    </section>
+  </div>
+</Layout>
+
+<script>
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-article-list] article")];
+  const filters = document.querySelectorAll<HTMLAnchorElement>("[data-category-filter]");
+  const count = document.querySelector<HTMLElement>("[data-article-count]");
+  const empty = document.querySelector<HTMLElement>("[data-article-filter-empty]");
+  const applyCategory = (category: string | null) => {
+    const matchingCards = category
+      ? cards.filter((card) => card.dataset.category === category)
+      : cards;
+
+    cards.forEach((card) => {
+      card.hidden = Boolean(category) && card.dataset.category !== category;
+    });
+    filters.forEach((filter) => {
+      const isCurrent = (filter.dataset.categoryFilter ?? "") === (category ?? "");
+      if (isCurrent) filter.setAttribute("aria-current", "page");
+      else filter.removeAttribute("aria-current");
+    });
+    if (count) count.textContent = `${matchingCards.length} ARTICLES`;
+    if (empty) empty.hidden = matchingCards.length > 0;
+  };
+
+  const getCategoryFromUrl = () => new URLSearchParams(window.location.search).get("category");
+
+  filters.forEach((filter) => {
+    filter.addEventListener("click", (event) => {
+      event.preventDefault();
+      const category = filter.dataset.categoryFilter || null;
+      const url = new URL(filter.href);
+      history.pushState({}, "", url);
+      applyCategory(category);
+    });
+  });
+
+  window.addEventListener("popstate", () => applyCategory(getCategoryFromUrl()));
+  applyCategory(getCategoryFromUrl());
+</script>
