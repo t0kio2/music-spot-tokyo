@@ -24,7 +24,9 @@ const defaultDescription =
 const resolvedDescription = useCmsContent
   ? pageSettings?.seo_description || pageSettings?.description || defaultDescription
   : description || defaultDescription;
-const documentTitle = resolvedPageTitle ? resolvedPageTitle : "MuST | Music Spot Tokyo";
+const documentTitle =
+  resolvedPageTitle || (useCmsContent ? pageSettings?.page_title : undefined) ||
+  Astro.url.pathname;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 ---
@@ -93,7 +95,10 @@ const gaMeasurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
               window.dataLayer.push(arguments);
             }
             gtag("js", new Date());
-            gtag("config", gaMeasurementId);
+            gtag("config", gaMeasurementId, {
+              page_title: document.title,
+              page_location: window.location.href,
+            });
           }
         </script>
       </>
