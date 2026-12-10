@@ -3,10 +3,7 @@
 
 .site {
   --layout-max-width: 1280px;
-  --layout-offset: max(
-    0px,
-    calc((100vw - var(--layout-max-width)) / 2)
-  );
+  --layout-offset: max(0px, calc((100vw - var(--layout-max-width)) / 2));
   margin: 0;
   background: radial-gradient(circle at 70% 0%, #00345418, transparent 42%), var(--bg);
   color: var(--text);
@@ -115,6 +112,21 @@
 .breadcrumb > span:last-child {
   color: var(--text);
   font-weight: 600;
+}
+.breadcrumb__current {
+  display: block !important;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 16rem;
+  overflow: hidden;
+  text-overflow: "...";
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .breadcrumb__current {
+    max-width: 10rem;
+  }
 }
 .eyebrow {
   margin-bottom: 0.35rem;

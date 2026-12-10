@@ -38,6 +38,7 @@ export interface Recruiting {
 export interface ArticleCategory {
   id: string;
   name: string;
+  description?: string;
 }
 
 export interface Article {
@@ -54,6 +55,7 @@ export interface Article {
 interface ArticleCategoryRecord {
   id: string;
   name?: string;
+  description?: string;
 }
 
 interface ArticleRecord {
@@ -71,6 +73,7 @@ function toArticleCategory(category?: ArticleCategoryRecord): ArticleCategory {
   return {
     id: category?.id ?? "uncategorized",
     name: category?.name ?? "未分類",
+    description: category?.description,
   };
 }
 

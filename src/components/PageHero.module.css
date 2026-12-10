@@ -137,6 +137,7 @@
 }
 
 :global(.archive__hero) .title,
+:global(.articles__hero) .title,
 :global(.flow__hero) .title,
 :global(.application__hero) .title,
 :global(.faq-page__hero) .title,
@@ -329,6 +330,7 @@
   }
 
   :global(.archive__hero) .title,
+  :global(.articles__hero) .title,
   :global(.flow__hero) .title,
   :global(.application__hero) .title,
   :global(.faq-page__hero) .title,

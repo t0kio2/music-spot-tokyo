@@ -56,9 +56,18 @@
   box-shadow: 0 0 18px #00c7d533;
 }
 
-.categories a > span:nth-child(2) {
+.categoryContent {
+  display: grid;
+  gap: 0.2rem;
   min-width: 0;
   line-height: 1.35;
+}
+
+.categoryContent small {
+  color: var(--muted);
+  font-size: 0.68rem;
+  font-weight: 400;
+  line-height: 1.4;
 }
 
 .categories a[aria-current="page"] {
@@ -68,11 +77,11 @@
   box-shadow: 0 0 18px #00c7d533;
 }
 
-.categoryNumber {
-  color: var(--cyan);
-  font-family: "Caveat", cursive;
-  font-size: 1.6rem;
-  line-height: 1;
+.categoryIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: 0 0 2.5rem;
+  object-fit: contain;
 }
 
 .list {
@@ -126,10 +135,38 @@
 
 @media (max-width: 760px) {
   .categories {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
     width: calc(100% - 1.4rem);
     gap: 0.5rem;
+    overflow-x: auto;
+    padding-block: 0.7rem 0.9rem;
+    scrollbar-width: none;
+  }
+
+  .categories::-webkit-scrollbar {
+    display: none;
+  }
+
+  .categories a {
+    flex: 0 0 auto;
+    min-height: 3rem;
+    padding: 0.5rem 0.8rem;
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+
+  .categoryContent small {
+    display: none;
+  }
+
+  .categoryContent {
+    white-space: nowrap;
+  }
+
+  .categoryIcon {
+    width: 1.75rem;
+    height: 1.75rem;
+    flex-basis: 1.75rem;
   }
 
   .list {
