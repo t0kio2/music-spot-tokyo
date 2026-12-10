@@ -12,19 +12,12 @@
 .header {
   width: min(calc(100% - (2 * var(--content-gutter))), 900px);
   margin-inline: auto;
-  padding: 2.2rem 0 2rem;
-}
-
-.back {
-  color: var(--gold);
-  font-size: var(--font-md);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+  padding: 1.45rem 0 2rem;
 }
 
 .category {
-  margin-top: 2.2rem;
-  color: var(--cyan);
+  margin-top: 1.5rem;
+  color: var(--gold);
   font-size: var(--font-md);
 }
 
@@ -94,7 +87,7 @@
   }
 
   .header {
-    padding-top: 1.5rem;
+    padding-top: 1.2rem;
   }
 
   .category {

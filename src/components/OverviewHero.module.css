@@ -10,7 +10,7 @@
 .title {
   color: var(--text);
   font:
-    600 clamp(1.9rem, 3.7vw, 3.25rem) / 1.15 "Noto Sans JP",
+    600 clamp(2rem, 4.2vw, 3.25rem) / 1.15 "Noto Sans JP",
     sans-serif;
   letter-spacing: 0.06em;
 }
@@ -37,7 +37,7 @@
     padding: 1.2rem var(--content-gutter) 0;
   }
   .title {
-    font-size: clamp(1.5rem, 8vw, 2.3rem);
+    font-size: clamp(1.6rem, 8vw, 2.3rem);
   }
   :global(.overview__hero) .heading {
     margin-top: 0.8rem;

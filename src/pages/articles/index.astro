@@ -7,34 +7,38 @@ import styles from "./articles.module.css";
 
 const articles = await getArticles();
 const categories = await getArticleCategories();
+const getCategoryIcon = (name: string) => {
+  if (name.includes("楽器") || name.includes("演奏")) return "music";
+  if (name.includes("仲間") || name.includes("居場所")) return "people";
+  if (name.includes("活動") || name.includes("報告")) return "camera";
+  return "book";
+};
 ---
 
-<Layout
-  title="MuSTの読みもの"
-  description="音楽をもっと楽しむためのヒントと、MuSTの日々をお届けします。"
->
+<Layout>
   <div class={styles.page}>
-    <PageHero
-      className="articles__hero"
-      id="articles-title"
-      title="MuSTの読みもの"
-      breadcrumbTitle="MuSTの読みもの"
-      description="音楽をもっと楽しむためのヒントと、MuSTの日々をお届けします。"
-      compact
-    />
+    <PageHero className="articles__hero" id="articles-title" compact />
 
     <nav class={styles.categories} aria-label="コラムカテゴリー">
       <a href="/articles/" data-category-filter="" aria-current="page">
-        <span class={styles.categoryNumber}>ALL</span>
-        <span>すべての記事</span>
+        <span class={styles.categoryContent}>
+          <span>すべての記事</span>
+        </span>
       </a>
       {categories.map((category, index) => (
         <a
           href={`/articles/?category=${encodeURIComponent(category.id)}`}
           data-category-filter={category.id}
         >
-          <span class={styles.categoryNumber}>{String(index + 1).padStart(2, "0")}</span>
-          <span>{category.name}</span>
+          <img
+            class={styles.categoryIcon}
+            src={`/images/article-icons/${getCategoryIcon(category.name)}.png`}
+            alt=""
+          />
+          <span class={styles.categoryContent}>
+            <span>{category.name}</span>
+            {category.description && <small>{category.description}</small>}
+          </span>
         </a>
       ))}
     </nav>
