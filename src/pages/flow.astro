@@ -36,7 +36,7 @@ const steps = [
     "※企画ライブは企画内容によります。",
     [
       { href: "/music-selection/", label: "演奏曲について" },
-      { href: "/past-songs/", label: "過去の演奏曲一覧" },
+      { href: "/archive/past-songs/", label: "過去の演奏曲" },
     ],
     "をご覧ください。",
   ],
@@ -67,10 +67,7 @@ const steps = [
 
 <Layout>
   <div class="flow">
-    <PageHero
-      className="flow__hero"
-      compact
-    />
+    <PageHero className="flow__hero" compact />
     <FlowSteps
       mobileOnlyAccordion
       steps={steps.map(([number, icon, title, text, note, links, linkSuffix]) => ({

@@ -5,11 +5,7 @@ import FeaturePanel from "../components/FeaturePanel.astro";
 import ActionLink from "../components/ActionLink.astro";
 import HomeSchedule from "../components/HomeSchedule.astro";
 import homeHeroStyles from "./index.module.css";
-import {
-  getPageSettings,
-  Api,
-  selectNextApplication,
-} from "../lib/api";
+import { getPageSettings, Api, selectNextApplication } from "../lib/api";
 
 const applications = await Api.getApplication();
 const homePageSettings = await getPageSettings("/");
@@ -19,9 +15,7 @@ const homeSubTitle = homePageSettings?.sub_title ?? "";
 const homeDescription = homePageSettings?.description ?? "";
 ---
 
-<Layout
-  home
->
+<Layout home>
   <div class="home" id="home">
     <section class="home__hero" aria-labelledby="home-title">
       <div
@@ -34,29 +28,26 @@ const homeDescription = homePageSettings?.description ?? "";
         ))}
       </div>
       <div class="home__hero-actions">
-        <ActionLink
-          href="/application/"
-          label="募集状況・申込み"
-          variant="warm"
-          icon="person"
-        />
+        <ActionLink href="/application/" label="募集状況・申込み" variant="warm" icon="person" />
       </div>
       <div class="home__hero-copy">
         <h1 id="home-title">
           {homeSubTitle.split("\n").map((line, index) => (
-            <Fragment>{index > 0 && <br />}{line}</Fragment>
+            <Fragment>
+              {index > 0 && <br />}
+              {line}
+            </Fragment>
           ))}
         </h1>
         <p>
           {homeDescription.split("\n").map((line, index) => (
-            <Fragment>{index > 0 && <br />}{line}</Fragment>
+            <Fragment>
+              {index > 0 && <br />}
+              {line}
+            </Fragment>
           ))}
         </p>
-        <ActionLink
-          href="/overview/"
-          label="MuSTについて詳しく見る"
-          variant="primary"
-        />
+        <ActionLink href="/overview/" label="MuSTについて詳しく見る" variant="primary" />
       </div>
     </section>
 
@@ -84,7 +75,7 @@ const homeDescription = homePageSettings?.description ?? "";
             重ねてきました。
           </Fragment>
           <Fragment slot="actions">
-            <ActionLink href="/history/" label="活動実績を見る" />
+            <ActionLink href="/archive/" label="活動実績を見る" />
             <ActionLink href="/archive/" label="過去のライブを見る" />
           </Fragment>
         </FeaturePanel>
