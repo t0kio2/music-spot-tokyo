@@ -17,10 +17,7 @@ const events = (await Api.getApplication()).filter((event) => {
 
 <Layout>
   <div class:list={["application", styles.page]} id="top">
-    <PageHero
-      className="application__hero"
-      compact
-    />
+    <PageHero className="application__hero" compact />
     <section
       class:list={["application__events", styles.events]}
       aria-label="募集中のライブイベント"
@@ -39,6 +36,7 @@ const events = (await Api.getApplication()).filter((event) => {
         href={APPLICATION_FORM_URL}
         target="_blank"
         rel="noopener noreferrer"
+        data-application-form
       >
         申込みフォームへ <span>→</span>
       </a>
@@ -47,3 +45,15 @@ const events = (await Api.getApplication()).filter((event) => {
 </Layout>
 
 <ImageLightbox label="チラシを拡大表示" />
+
+<script>
+  const applicationFormLink = document.querySelector<HTMLAnchorElement>("[data-application-form]");
+
+  applicationFormLink?.addEventListener("click", () => {
+    window.gtag?.("event", "application_form_click", {
+      link_url: applicationFormLink.href,
+      page_path: window.location.pathname,
+      transport_type: "beacon",
+    });
+  });
+</script>

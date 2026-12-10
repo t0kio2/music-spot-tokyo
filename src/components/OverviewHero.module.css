@@ -1,7 +1,7 @@
 .hero {
   min-height: var(--feature-hero-height);
   overflow: hidden;
-  padding: 1.8rem var(--content-gutter) 2.2rem;
+  padding: 1.8rem var(--content-gutter) 0.4rem;
   background-image:
     linear-gradient(90deg, #010a13e8, #010a1388 48%, #010a1320),
     linear-gradient(0deg, #010a13c4, transparent 60%), var(--page-hero-image, none);
@@ -33,8 +33,8 @@
 
 @media (max-width: 760px) {
   .hero {
-    min-height: var(--feature-hero-height-mobile);
-    padding: 1.2rem var(--content-gutter) 2rem;
+    min-height: 12.5rem;
+    padding: 1.2rem var(--content-gutter) 0;
   }
   .title {
     font-size: clamp(1.5rem, 8vw, 2.3rem);
@@ -42,8 +42,10 @@
   :global(.overview__hero) .heading {
     margin-top: 0.8rem;
     font-size: 1rem;
+    line-height: 1.35;
   }
   :global(.overview__hero) .lead {
+    margin-top: 0.2rem;
     font-size: var(--font-md);
   }
 }

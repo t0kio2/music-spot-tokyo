@@ -1,42 +1,27 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import PageHero from "../../components/PageHero.astro";
 import ArticleCard from "../../components/ArticleCard.astro";
 import { getArticleCategories, getArticles } from "../../lib/api";
 import styles from "./articles.module.css";
 
 const articles = await getArticles();
 const categories = await getArticleCategories();
-const waveformBars = [
-  8, 12, 18, 24, 32, 42, 56, 72, 88, 96, 78, 62, 48, 34, 22, 14, 10, 16, 26, 40, 58, 76, 90, 70, 52,
-  36, 24, 16, 10, 7,
-];
 ---
 
 <Layout
-  useCmsContent={false}
   title="MuSTの読みもの"
   description="音楽をもっと楽しむためのヒントと、MuSTの日々をお届けします。"
 >
   <div class={styles.page}>
-    <header class={styles.hero}>
-      <div class={styles.waveform} aria-hidden="true">
-        <div class={styles.waveformSide}>
-          {waveformBars.map((height) => (
-            <i style={`--bar-height: ${height}%`} />
-          ))}
-        </div>
-        <div class={styles.waveformSide}>
-          {[...waveformBars].reverse().map((height) => (
-            <i style={`--bar-height: ${height}%`} />
-          ))}
-        </div>
-      </div>
-      <h1>
-        <span class={styles.titleBrand}>MuST</span>
-        <span class={styles.titleText}>の読みもの</span>
-      </h1>
-      <p>音楽をもっと楽しむためのヒントと、MuSTの日々をお届けします。</p>
-    </header>
+    <PageHero
+      className="articles__hero"
+      id="articles-title"
+      title="MuSTの読みもの"
+      breadcrumbTitle="MuSTの読みもの"
+      description="音楽をもっと楽しむためのヒントと、MuSTの日々をお届けします。"
+      compact
+    />
 
     <nav class={styles.categories} aria-label="コラムカテゴリー">
       <a href="/articles/" data-category-filter="" aria-current="page">
