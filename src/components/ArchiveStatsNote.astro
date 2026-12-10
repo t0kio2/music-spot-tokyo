@@ -4,19 +4,18 @@
 
 <style>
   .archive-stats-note {
-    width: calc(100% - (2 * var(--content-gutter)));
+    width: min(calc(100% - (2 * var(--content-gutter))), 720px);
     margin: 0.45rem auto 0;
     color: var(--muted);
     font-size: 0.65rem;
     line-height: 1.6;
-    text-align: right;
+    text-align: left;
   }
 
   @media (max-width: 760px) {
     .archive-stats-note {
-      width: calc(100% - (2 * var(--content-gutter)));
+      width: min(calc(100% - (2 * var(--content-gutter))), 720px);
       margin-top: 0.35rem;
-      text-align: left;
     }
   }
 </style>
