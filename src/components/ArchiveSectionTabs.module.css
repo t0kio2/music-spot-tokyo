@@ -1,6 +1,6 @@
 .tabs {
   display: flex;
-  width: min(calc(100% - (2 * var(--content-gutter))), 720px);
+  width: calc(100% - (2 * var(--content-gutter)));
   margin: 1rem auto 0;
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-sm);
