@@ -13,6 +13,13 @@ const getCategoryIcon = (name: string) => {
   if (name.includes("活動") || name.includes("報告")) return "camera";
   return "book";
 };
+const categoryDescriptions: Record<string, string> = {
+  MuSTについて: "MuSTを立ち上げた背景や、音楽を通じて作る居場所、運営で大切にしている考え方を紹介",
+  "楽器・演奏の楽しみ方": "楽器の練習方法や演奏のコツ、バンド活動に役立つ知識を紹介",
+  "音楽仲間・居場所づくり":
+    "社会人になってからの音楽仲間の作り方や、一人でも参加しやすいサークルの選び方を紹介",
+  活動報告: "ライブやセッション、練習会の様子、参加者の声などMuSTの実際の活動を紹介",
+};
 ---
 
 <Layout>
@@ -22,7 +29,7 @@ const getCategoryIcon = (name: string) => {
     <nav class={styles.categories} aria-label="コラムカテゴリー">
       <a href="/articles/" data-category-filter="" aria-current="page">
         <span class={styles.categoryContent}>
-          <span>すべての記事</span>
+          <span class={styles.categoryHeading}>すべての記事</span>
         </span>
       </a>
       {categories.map((category, index) => (
@@ -30,14 +37,18 @@ const getCategoryIcon = (name: string) => {
           href={`/articles/?category=${encodeURIComponent(category.id)}`}
           data-category-filter={category.id}
         >
-          <img
-            class={styles.categoryIcon}
-            src={`/images/article-icons/${getCategoryIcon(category.name)}.png`}
-            alt=""
-          />
           <span class={styles.categoryContent}>
-            <span>{category.name}</span>
-            {category.description && <small>{category.description}</small>}
+            <span class={styles.categoryHeading}>
+              <img
+                class={styles.categoryIcon}
+                src={`/images/article-icons/${getCategoryIcon(category.name)}.png`}
+                alt=""
+              />
+              <span>{category.name}</span>
+            </span>
+            {categoryDescriptions[category.name] && (
+              <small>{categoryDescriptions[category.name]}</small>
+            )}
           </span>
         </a>
       ))}
