@@ -4,6 +4,9 @@ import PageHero from "../../components/PageHero.astro";
 import Icon from "../../components/Icon.astro";
 import TabNav from "../../components/TabNav.astro";
 import ImageLightbox from "../../components/ImageLightbox.astro";
+import OverviewStats from "../../components/OverviewStats.astro";
+import ArchiveStatsNote from "../../components/ArchiveStatsNote.astro";
+import ArchiveSectionTabs from "../../components/ArchiveSectionTabs.astro";
 import styles from "../../components/Archive.module.css";
 import "../../components/Archive.css";
 import {
@@ -15,6 +18,7 @@ import {
 } from "../../lib/api";
 
 const archives = await Api.getArchives();
+const overview = await Api.getOverview();
 const formatDate = (date: string) => formatEventDate(date);
 const formatMonth = (date: string) =>
   formatDateValue(date, {
@@ -32,29 +36,48 @@ const archivePageSize = 6;
     <PageHero
       className="archive__hero"
       id="archive-title"
+      title="過去のライブ"
+      breadcrumbTitle="過去のライブ"
       compact
     />
-    <TabNav
-      className="archive__filters"
-      items={["all", ...years].map((year) => ({
-        value: year,
-        label: year === "all" ? "すべて" : year,
-      }))}
-      activeValue="all"
-      ariaLabel="ライブ開催年で絞り込み"
-      scope="archive"
+    <OverviewStats
+      ariaLabel="活動実績の概要"
+      className="archive__stats"
+      items={[
+        {
+          icon: "music",
+          label: "開催ライブ",
+          value: overview.event_count,
+          suffix: "回",
+          large: true,
+        },
+        {
+          icon: "users",
+          label: "出演者延べ人数",
+          value: overview.total_participants,
+          suffix: "名",
+          large: true,
+        },
+      ]}
     />
-    <section
-      class="archive__grid"
-      aria-label="過去のライブ一覧"
-      data-page-size={archivePageSize}
-    >
+    <ArchiveStatsNote />
+    <ArchiveSectionTabs />
+    <div class="archive__filter-row">
+      <TabNav
+        className="archive__filters"
+        items={["all", ...years].map((year) => ({
+          value: year,
+          label: year === "all" ? "すべて" : year,
+        }))}
+        activeValue="all"
+        ariaLabel="ライブ開催年で絞り込み"
+        scope="archive"
+      />
+    </div>
+    <section class="archive__grid" aria-label="過去のライブ一覧" data-page-size={archivePageSize}>
       {archives.map((live, index) => (
         <article
-          class:list={[
-            "archive__card",
-            { "archive__card--extra": index >= archivePageSize },
-          ]}
+          class:list={["archive__card", { "archive__card--extra": index >= archivePageSize }]}
           hidden={index >= archivePageSize}
           data-year={getDateYear(live.event_date)}
         >
@@ -72,9 +95,7 @@ const archivePageSize = 6;
           </button>
           <div class="archive__details">
             <div class="archive__meta">
-              <span>
-                {formatMonth(live.event_date)}
-              </span>
+              <span>{formatMonth(live.event_date)}</span>
               <b
                 class:list={{
                   pink: live.event_type === "band",

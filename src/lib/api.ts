@@ -23,6 +23,8 @@ export interface Overview {
   female_count: number;
   male_count: number;
   participant_as_of: string;
+  event_count: number;
+  total_participants: number;
   logo?: Media;
   recruiting?: Recruiting;
 }
@@ -121,22 +123,6 @@ export async function getArticle(id: string): Promise<Article | undefined> {
   }
 }
 
-export interface ActivityDetail {
-  text: string;
-}
-
-export interface Activity {
-  year: string;
-  period_label?: string;
-  title: string;
-  details: ActivityDetail[];
-  live_count: number;
-  performer_count: number;
-  photos: Media[];
-  sort_order: number;
-  updatedAt: string;
-}
-
 export type ArchiveEventType = "regular" | "project" | "band";
 
 const TIME_ZONE = "Asia/Tokyo";
@@ -153,7 +139,9 @@ function getCalendarDate(value: Date): Date {
 }
 
 export function getEventTypeLabel(type: ArchiveEventType): string {
-  return { regular: "定期セッションライブ", project: "企画セッションライブ", band: "対バンライブ" }[type];
+  return { regular: "定期セッションライブ", project: "企画セッションライブ", band: "対バンライブ" }[
+    type
+  ];
 }
 
 /** CMSの日付フィールドを、日本時間のカレンダー日付として扱う。 */
@@ -195,10 +183,7 @@ export function formatEventDate(date?: string): string {
   });
 }
 
-export function formatDate(
-  date: string,
-  options: Intl.DateTimeFormatOptions,
-): string {
+export function formatDate(date: string, options: Intl.DateTimeFormatOptions): string {
   const formatted = parseDate(date).toLocaleDateString("ja-JP", {
     ...options,
     timeZone: "UTC",
@@ -286,29 +271,16 @@ export interface Application {
 
 export interface Api {
   getOverview(): Promise<Overview>;
-  getHistory(): Promise<Activity[]>;
   getArchives(): Promise<Archive[]>;
   getApplication(): Promise<Application[]>;
-}
-
-interface HistoryEvent {
-  title?: string;
-  record_countable?: boolean;
-}
-
-interface HistoryRecord {
-  year?: string;
-  title?: string;
-  participants_number?: string | number;
-  events?: HistoryEvent[];
-  pictures?: Media[];
-  updatedAt?: string;
 }
 
 interface OverviewRecord {
   member_number?: string | number;
   female_number?: string | number;
   male_number?: string | number;
+  event_count?: string | number;
+  total_participants?: string | number;
   logo?: Media;
   recruiting?: Recruiting | Recruiting[];
   updatedAt?: string;
@@ -410,31 +382,6 @@ export async function getPageSettings(path: string): Promise<PageSettings | unde
   return settings.find((item) => item.path === normalizedPath);
 }
 
-async function getHistoryFromMicrocms(): Promise<Activity[]> {
-  const response = await getMicrocmsClient().getList<HistoryRecord>({
-    endpoint: "history",
-    queries: { limit: 100 },
-  });
-
-  return response.contents.map((item, index) => {
-    const events = item.events ?? [];
-    const validEvents = events.filter((event) => event.title);
-    const countableEvents = validEvents.filter((event) => event.record_countable === true);
-    const performerCount = Number(item.participants_number ?? 0);
-
-    return {
-      year: item.year ?? "",
-      title: item.title ?? "",
-      details: validEvents.map((event) => ({ text: event.title as string })),
-      live_count: countableEvents.length,
-      performer_count: Number.isNaN(performerCount) ? 0 : performerCount,
-      photos: (item.pictures ?? []).map(toBrowserMedia),
-      sort_order: index,
-      updatedAt: item.updatedAt ?? "",
-    };
-  });
-}
-
 function toApplicationEventType(type?: string): ArchiveEventType {
   return (
     {
@@ -469,9 +416,7 @@ function toNumber(value?: string | number): number {
   return Number.isNaN(number) ? 0 : number;
 }
 
-function toRecruiting(
-  recruiting?: Recruiting | Recruiting[],
-): Recruiting | undefined {
+function toRecruiting(recruiting?: Recruiting | Recruiting[]): Recruiting | undefined {
   const value = Array.isArray(recruiting) ? recruiting[0] : recruiting;
   if (!value) return undefined;
 
@@ -492,6 +437,8 @@ async function getOverviewFromMicrocms(): Promise<Overview> {
     female_count: toNumber(overview?.female_number),
     male_count: toNumber(overview?.male_number),
     participant_as_of: overview?.updatedAt ?? "",
+    event_count: toNumber(overview?.event_count),
+    total_participants: toNumber(overview?.total_participants),
     logo: overview?.logo,
     recruiting: toRecruiting(overview?.recruiting),
   };
@@ -578,28 +525,6 @@ async function getArchivesFromMicrocms(): Promise<Archive[]> {
     });
 }
 
-export interface ActivitySummary {
-  live_count: number;
-  performer_count: number;
-  as_of_date: string;
-}
-
-export function summarizeActivities(activities: Activity[]): ActivitySummary {
-  const latestActivity = [...activities].sort((a, b) => {
-    const yearDiff = Number(b.year) - Number(a.year);
-    return yearDiff || b.sort_order - a.sort_order;
-  })[0];
-
-  return activities.reduce(
-    (summary, activity) => ({
-      live_count: summary.live_count + activity.live_count,
-      performer_count: latestActivity?.performer_count ?? 0,
-      as_of_date: summary.as_of_date > activity.updatedAt ? summary.as_of_date : activity.updatedAt,
-    }),
-    { live_count: 0, performer_count: 0, as_of_date: "" },
-  );
-}
-
 export function selectNextApplication(
   applications: Application[],
   now = new Date(),
@@ -608,8 +533,7 @@ export function selectNextApplication(
   return (
     [...applications]
       .filter(
-        (application) =>
-          application.event_date && getDateValue(application.event_date) >= nowDate,
+        (application) => application.event_date && getDateValue(application.event_date) >= nowDate,
       )
       .sort((a, b) => {
         const dateDiff =
@@ -622,7 +546,6 @@ export function selectNextApplication(
 export function createApi(): Api {
   return {
     getOverview: getOverviewFromMicrocms,
-    getHistory: getHistoryFromMicrocms,
     getArchives: getArchivesFromMicrocms,
     getApplication: getApplicationFromMicrocms,
   };

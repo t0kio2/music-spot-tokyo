@@ -80,7 +80,7 @@
 @media (max-width: 760px) {
   .link {
     min-height: 8.5rem;
-    padding-bottom: 0.1rem;
+    padding-bottom: 1.25rem;
   }
 
   .eyeCatch {

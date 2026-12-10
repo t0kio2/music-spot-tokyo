@@ -16,6 +16,7 @@ interface Props {
   style?: string;
   heroImage?: Media;
   useCmsContent?: boolean;
+  contentPath?: string;
 }
 
 const {
@@ -31,15 +32,18 @@ const {
   style,
   heroImage,
   useCmsContent = true,
+  contentPath,
 } = Astro.props;
-const pageSettings = await getPageSettings(Astro.url.pathname);
-const resolvedTitle = useCmsContent ? pageSettings?.page_title : title;
-const resolvedDescription = useCmsContent ? pageSettings?.description : description;
-const resolvedSubTitle = useCmsContent ? pageSettings?.sub_title : subTitle;
+const pageSettings = await getPageSettings(contentPath ?? Astro.url.pathname);
+const resolvedTitle = useCmsContent ? (pageSettings?.page_title ?? title) : title;
+const resolvedDescription = useCmsContent
+  ? (pageSettings?.description ?? description)
+  : description;
+const resolvedSubTitle = useCmsContent ? (pageSettings?.sub_title ?? subTitle) : subTitle;
 const resolvedBreadcrumbTitle = useCmsContent
-  ? pageSettings?.sidemenu_page_title
+  ? (pageSettings?.sidemenu_page_title ?? breadcrumbTitle)
   : breadcrumbTitle;
-const heroImages = useCmsContent ? pageSettings?.hero_images ?? [] : [];
+const heroImages = useCmsContent ? (pageSettings?.hero_images ?? []) : [];
 const resolvedHeroImage = useCmsContent ? undefined : heroImage;
 const heroStyle = [
   resolvedHeroImage ? `--page-hero-image: url("${resolvedHeroImage.url}")` : "",
@@ -61,11 +65,7 @@ const heroStyle = [
       aria-hidden="true"
     >
       {heroImages.map((image, index) => (
-        <img
-          src={image.url}
-          alt=""
-          style={`--hero-slide-index: ${index}`}
-        />
+        <img src={image.url} alt="" style={`--hero-slide-index: ${index}`} />
       ))}
     </div>
   )}

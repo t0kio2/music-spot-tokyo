@@ -1,0 +1,14 @@
+---
+import styles from "./ArchiveSectionTabs.module.css";
+
+const isPastSongs = Astro.url.pathname.startsWith("/archive/past-songs/");
+---
+
+<nav class={styles.tabs} aria-label="アーカイブの種類">
+  <a class:list={[styles.tab, { [styles.active]: !isPastSongs }]} href="/archive/">
+    過去のライブ
+  </a>
+  <a class:list={[styles.tab, { [styles.active]: isPastSongs }]} href="/archive/past-songs/">
+    過去の演奏曲
+  </a>
+</nav>
