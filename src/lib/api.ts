@@ -1,4 +1,4 @@
-import { getArticleMicrocmsClient, getMicrocmsClient } from "./microcms";
+import { getMicrocmsClient } from "./microcms";
 
 export interface Media {
   url: string;
@@ -52,14 +52,21 @@ export interface Article {
 }
 
 interface ArticleCategoryRecord {
-  id: string;
+  id?: string;
   name?: string;
 }
+
+const ARTICLE_CATEGORIES: ArticleCategory[] = [
+  { id: "5OrxeFJ3fp", name: "MuSTについて" },
+  { id: "Ht-DSAgUZE", name: "楽器・演奏の楽しみ方" },
+  { id: "3Xenf84pUC", name: "音楽仲間・居場所づくり" },
+  { id: "f24XJBM0qB", name: "活動報告" },
+];
 
 interface ArticleRecord {
   id: string;
   title?: string;
-  category?: ArticleCategoryRecord;
+  category?: ArticleCategoryRecord | string | string[];
   body?: string;
   eye_catch?: Media;
   createdAt: string;
@@ -67,10 +74,20 @@ interface ArticleRecord {
   publishedAt?: string;
 }
 
-function toArticleCategory(category?: ArticleCategoryRecord): ArticleCategory {
+function toArticleCategory(category?: ArticleCategoryRecord | string | string[]): ArticleCategory {
+  const value = Array.isArray(category) ? category[0] : category;
+  if (typeof value === "string") {
+    return (
+      ARTICLE_CATEGORIES.find(({ name }) => name === value) ?? {
+        id: "uncategorized",
+        name: value,
+      }
+    );
+  }
+
   return {
-    id: category?.id ?? "uncategorized",
-    name: category?.name ?? "未分類",
+    id: value?.id ?? "uncategorized",
+    name: value?.name ?? "未分類",
   };
 }
 
@@ -88,10 +105,7 @@ function normalizeArticle(item: ArticleRecord): Article {
 }
 
 export async function getArticles(): Promise<Article[]> {
-  const client = getArticleMicrocmsClient();
-  if (!client) return [];
-
-  const response = await client.getList<ArticleRecord>({
+  const response = await getMicrocmsClient().getList<ArticleRecord>({
     endpoint: "articles",
     queries: { depth: 1, limit: 100, orders: "-publishedAt,-createdAt" },
   });
@@ -100,23 +114,15 @@ export async function getArticles(): Promise<Article[]> {
 }
 
 export async function getArticleCategories(): Promise<ArticleCategory[]> {
-  const client = getArticleMicrocmsClient();
-  if (!client) return [];
-
-  const response = await client.getList<ArticleCategoryRecord>({
-    endpoint: "categories",
-    queries: { limit: 100 },
-  });
-
-  return response.contents.map(toArticleCategory);
+  return ARTICLE_CATEGORIES;
 }
 
 export async function getArticle(id: string): Promise<Article | undefined> {
-  const client = getArticleMicrocmsClient();
-  if (!client) return undefined;
-
   try {
-    const item = await client.getListDetail<ArticleRecord>({ endpoint: "articles", contentId: id });
+    const item = await getMicrocmsClient().getListDetail<ArticleRecord>({
+      endpoint: "articles",
+      contentId: id,
+    });
     return normalizeArticle(item);
   } catch {
     return undefined;
