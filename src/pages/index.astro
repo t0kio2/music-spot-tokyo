@@ -65,15 +65,17 @@ const homeDescription = homePageSettings?.description ?? "";
             年以降のJ-POP・邦ロックを中心に、人気がある楽曲を演奏します。
           </Fragment>
         </FeaturePanel>
-        <FeaturePanel variant="activity" title="活動実績・過去のライブ" icon="chart">
+        <FeaturePanel
+          variant="activity"
+          title="活動実績・過去のライブ"
+          icon="chart"
+          href="/archive/"
+          linkLabel="活動実績・過去のライブを見る"
+        >
           <Fragment slot="description">
             2023年の立ち上げから、ライブやセッションを
             <br />
             重ねてきました。
-          </Fragment>
-          <Fragment slot="actions">
-            <ActionLink href="/archive/" label="活動実績を見る" />
-            <ActionLink href="/archive/" label="過去のライブを見る" />
           </Fragment>
         </FeaturePanel>
       </div>
