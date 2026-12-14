@@ -2,7 +2,7 @@
   min-height: 100vh;
   background-color: #061522;
   background-image:
-    linear-gradient(#010711b8, #010711b8), url("/images/articles-brick-background.png");
+    linear-gradient(#010711c8, #010711c8), url("/images/articles-brick-background.png");
   background-position: center top;
   background-repeat: no-repeat;
   background-size: cover;
@@ -18,7 +18,7 @@
 .category {
   margin-top: 1.5rem;
   color: var(--gold);
-  font-size: var(--font-md);
+  font-size: 1rem;
 }
 
 .header h1 {
