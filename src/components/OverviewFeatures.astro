@@ -25,21 +25,15 @@ const features: Array<{
   title: string;
   description: string[];
   link?: string;
-  descriptionLink?: {
-    href: string;
-    label: string;
-    suffix: string;
-  };
   id?: string;
 }> = [
   {
     variant: "one",
     icon: "refresh",
     number: "１",
-    title: "一曲ごとにメンバーが替わる\nセッション形式",
+    title: "一曲ごとにメンバーが入れ替わるセッション形式",
     description: [
-      "固定バンドではないので、バンドを組む手間や、メンバーに縛られる心配がありません。",
-      "ライフスタイルが変わっても、無理なく続けられます。",
+      "曲ごとに異なるメンバーで演奏するため、固定バンドを組む必要がありません。特定のメンバーに縛られず、ライフスタイルに合わせて参加できます。",
     ],
   },
   {
@@ -48,8 +42,8 @@ const features: Array<{
     number: "２",
     title: "本番前に２回の練習会を実施",
     description: [
-      "東京都内のスタジオで事前に音を合わせられます。",
-      "久しぶりの方も、ライブ初挑戦の方も、安心してステージに立てます。",
+      "東京都内のスタジオでメンバーと音を合わせられます。",
+      "久しぶりに演奏する方やライブが初めての方も、本番前にメンバーと練習できるので安心です。",
     ],
   },
   {
@@ -58,7 +52,7 @@ const features: Array<{
     number: "３",
     title: "同世代が中心",
     description: [
-      `${ageGroup}（1987年〜1999年生まれ）が所属しているため、趣味や価値観が近く、音楽を通じて自然と友達になれます。`,
+      `${ageGroup}（1987年〜1999年生まれ）のメンバーを中心に活動しています。趣味や価値観の近い仲間と、音楽を通じて自然に交流できます。`,
       "10年後、20年後も一緒に演奏できる仲間づくりを大切にしています。",
     ],
   },
@@ -68,7 +62,7 @@ const features: Array<{
     number: "４",
     title: "連絡はライブごとのLINEグループで",
     description: [
-      "LINEグループは、ライブごとに作成します。そのライブに参加するメンバーだけが入るので、必要な連絡だけが届きます。参加しなくなったあとも通知が届き続けたり、グループを抜けづらくなる心配がありません。",
+      "LINEグループはライブごとに作成し、そのライブに参加するメンバーだけを招待します。必要な連絡だけを受け取れるため、参加しないライブの連絡が届いたり、グループを抜けづらくなったりする心配がありません。",
     ],
   },
   {
@@ -77,8 +71,7 @@ const features: Array<{
     number: "５",
     title: "ライブハウスで本格的に演奏",
     description: [
-      "演奏の舞台はライブハウスです。",
-      "照明と音響の整ったステージで演奏できます。演奏の様子はYouTubeでもご覧いただけます。",
+      "照明や音響の整ったライブハウスのステージで演奏できます。演奏の様子はYouTubeでもご覧いただけます。",
     ],
     link: "/",
   },
@@ -87,13 +80,8 @@ const features: Array<{
     number: "６",
     title: "お一人での参加・初心者も歓迎",
     description: [
-      "お一人でのご参加も、初心者・ライブ未経験の方も歓迎です。「ライブハウスのステージに立ってみたい」という気持ちがあれば、お気軽にご参加できます。",
+      "お一人での参加はもちろん、楽器初心者やライブ未経験の方も歓迎しています。「ライブハウスのステージに立ってみたい」という気持ちがあれば、ぜひご参加ください。",
     ],
-    descriptionLink: {
-      href: "/faq/",
-      label: "よくある質問",
-      suffix: "もご確認ください。",
-    },
     id: "members",
   },
 ];
@@ -123,15 +111,6 @@ const features: Array<{
             {index < feature.description.length - 1 && <br />}
           </Fragment>
         ))}
-        {feature.descriptionLink && (
-          <>
-            <br />
-            <a class={styles.descriptionLink} href={feature.descriptionLink.href}>
-              {feature.descriptionLink.label}
-            </a>
-            {feature.descriptionLink.suffix}
-          </>
-        )}
       </p>
       {feature.link && (
         <a

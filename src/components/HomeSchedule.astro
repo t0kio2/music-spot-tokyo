@@ -17,21 +17,14 @@ const { nextLive } = Astro.props;
       <Icon name="calendar" />
       MuSTのライブ
     </h2>
-    <p>
-      ３か月ごとに、異なる形式でライブを開催しています。それぞれ違う楽しさがある４つのライブを楽しめます。
-    </p>
+    <p>年４回、セッション形式や対バン形式など、さまざまなスタイルのライブを開催しています。</p>
     <div class={styles.actions}>
       <ActionLink href="/flow/" label="参加までの流れ" />
-      <ActionLink
-        href="/application/"
-        label="募集状況・申込み"
-        variant="warm"
-        icon="person"
-      />
+      <ActionLink href="/application/" label="募集状況・申込み" variant="warm" icon="person" />
     </div>
   </div>
   <div class={styles.main}>
-    <h2 id="home-schedule-title">今後のスケジュール</h2>
+    <h2 id="home-schedule-title">年間スケジュール</h2>
     <div class={styles.cards}>
       <article>
         <header>
@@ -44,9 +37,9 @@ const { nextLive } = Astro.props;
           </div>
         </header>
         <ul>
-          <li>曲ごとにメンバーが変わるセッション形式で演奏。</li>
-          <li>練習会を２回実施(参加必須)。</li>
-          <li>初心者にも安心のライブです。</li>
+          <li>曲ごとにメンバーが入れ替わるセッション形式。</li>
+          <li>事前の練習会があるため、初めての方も安心して参加できます。</li>
+          <li>本番前に練習会を2回実施（参加必須）。</li>
         </ul>
       </article>
       <article>
@@ -60,9 +53,8 @@ const { nextLive } = Astro.props;
           </div>
         </header>
         <p>
-          アーティストやテーマを決めたセッション。 これまでにKing
-          Gnu、ずとまよ、ヨルシカなどのアーティスト縛りで開催。
-          「一発合わせ」のセッションです。
+          アーティストやテーマを決めて開催するセッション。King
+          Gnu、ずとまよ、ヨルシカなどをテーマにした実績があります。「一発合わせ」で演奏を楽しみます。
         </p>
       </article>
       <article>
@@ -71,12 +63,12 @@ const { nextLive } = Astro.props;
             <Icon name="calendar" />
           </span>
           <div>
-          <b>12月</b>
+            <b>12月</b>
             <strong>対バンライブ</strong>
           </div>
         </header>
         <p>
-          定期セッションライブのメンバーを中心にバンドを組んで出演。メンバーの組み合わせや日程は運営がサポートします。バンドは基本的に１回限りなので、固定メンバーに縛られる心配もありません。
+          定期セッションライブの参加者を中心にバンドを組んで出演。メンバー編成や日程調整は運営がサポートします。基本的に半年限りのバンドなので、固定メンバーに縛られず楽しめます。
         </p>
       </article>
     </div>

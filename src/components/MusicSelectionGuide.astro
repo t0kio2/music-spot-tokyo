@@ -10,19 +10,15 @@ import styles from "./MusicSelectionGuide.module.css";
       選曲の目安
     </h2>
     <p>
-      <span data-music-year="recent-start">—</span>年以降にリリースされたJ-POPや邦ロックを中心に演奏します。YouTube再生数が一定以上あるメジャーな曲が採用されやすいです。
+      <span data-music-year="recent-start">—</span>
+      年以降にリリースされたJ-POPや邦ロックを中心に演奏します。YouTube再生数が一定以上あるメジャーな曲が採用されやすいです。
     </p>
-    <br>
+    <br />
     <p class={styles.examples}>
       演奏例：King Gnu、ずとまよ、Official髭男dism、ヨルシカ、Mrs. GREEN APPLE、緑黄色社会 など
     </p>
   </div>
-  <div
-    class={styles.donut}
-    role="img"
-    data-music-chart
-    aria-label="選曲の目安"
-  >
+  <div class={styles.donut} role="img" data-music-chart aria-label="選曲の目安">
     <strong>
       全体<em>24曲</em>（目安）
     </strong>
@@ -36,7 +32,9 @@ import styles from "./MusicSelectionGuide.module.css";
     <div>
       <i></i>
       <span>
-        <span><span data-music-year="recent-start">—</span>年〜（12曲程度）</span>
+        <span>
+          <span data-music-year="recent-start">—</span>年〜（12曲程度）
+        </span>
         <small>YouTube再生数が一定以上あるメジャーな曲を演奏。</small>
       </span>
       <b>50%</b>
@@ -45,18 +43,19 @@ import styles from "./MusicSelectionGuide.module.css";
       <i></i>
       <span>
         <span>
-          <span data-music-year="previous-start">—</span>年〜<span
-            data-music-year="previous-end">—</span>年（４曲程度）
+          <span data-music-year="previous-start">—</span>年〜
+          <span data-music-year="previous-end">—</span>年（４曲程度）
         </span>
-        <small>
-          国民的ヒット曲や近年バズった曲を演奏。
-        </small>
+        <small>国民的ヒット曲や近年話題になった曲を演奏。</small>
       </span>
       <b>17%</b>
     </div>
     <div class={styles.oldLegend}>
       <i></i>
-      <span>〜<span data-music-year="old-end">—</span>年（２曲程度）<small>国民的ヒット曲や近年バズった曲を演奏。</small></span>
+      <span>
+        〜<span data-music-year="old-end">—</span>年（２曲程度）
+        <small>国民的ヒット曲や近年話題になった曲を演奏。</small>
+      </span>
       <b>８%</b>
     </div>
     <div>
@@ -69,19 +68,21 @@ import styles from "./MusicSelectionGuide.module.css";
     <div>
       <i></i>
       <span>
-        管楽器枠（４曲程度）<small>管楽器パートのメンバーで話し合い決定。</small>
+        管楽器枠（４曲程度）<small>管楽器パートのメンバーで選曲。</small>
       </span>
       <b>17%</b>
     </div>
   </div>
   <p class={styles.note}>
-    ※上記はあくまで目安です。条件を満たすリクエスト曲が少ない場合は、運営側で選曲した楽曲が採用されることがあります。
+    ※上記は目安です。条件を満たすリクエスト曲が少ない場合は、運営が選曲した曲を採用することがあります。
   </p>
 </section>
 
 <script>
   const currentYear = Number(
-    new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone: "Asia/Tokyo" }).format(new Date()),
+    new Intl.DateTimeFormat("en-US", { year: "numeric", timeZone: "Asia/Tokyo" }).format(
+      new Date(),
+    ),
   );
   const yearRanges = {
     recentStart: currentYear - 9,
