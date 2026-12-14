@@ -38,6 +38,11 @@
     box-shadow 0.2s ease;
 }
 
+.categories > a:first-child {
+  justify-content: center;
+  text-align: center;
+}
+
 .categories a::after {
   position: absolute;
   right: -1rem;
@@ -155,6 +160,10 @@
     align-items: flex-start;
     padding: 0.5rem 0.8rem;
     font-size: 0.75rem;
+  }
+
+  .categories > a:first-child {
+    align-items: center;
   }
 
   .categoryContent small {
