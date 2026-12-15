@@ -13,13 +13,6 @@ const getCategoryIcon = (name: string) => {
   if (name.includes("活動") || name.includes("報告")) return "camera";
   return "book";
 };
-const categoryDescriptions: Record<string, string> = {
-  MuSTについて: "MuSTの設立背景や、音楽を通じた居場所づくりへの想いを紹介",
-  "楽器・演奏の楽しみ方": "楽器の練習方法や演奏のコツ、バンド活動に役立つ知識を紹介",
-  "音楽仲間・居場所づくり":
-    "社会人の音楽仲間づくりや、一人でも参加しやすい音楽サークルの選び方を紹介",
-  活動報告: "ライブやセッション、練習会の様子を紹介",
-};
 ---
 
 <Layout>
@@ -46,9 +39,6 @@ const categoryDescriptions: Record<string, string> = {
               />
               <span>{category.name}</span>
             </span>
-            {categoryDescriptions[category.name] && (
-              <small>{categoryDescriptions[category.name]}</small>
-            )}
           </span>
         </a>
       ))}
