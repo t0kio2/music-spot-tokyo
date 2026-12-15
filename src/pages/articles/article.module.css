@@ -81,6 +81,11 @@
 }
 
 @media (max-width: 760px) {
+  .page {
+    background-image:
+      linear-gradient(#0107119e, #0107119e), url("/images/articles-brick-background.png");
+  }
+
   .header,
   .body {
     width: calc(100% - 1.4rem);
