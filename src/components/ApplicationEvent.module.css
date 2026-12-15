@@ -253,7 +253,17 @@
 }
 
 .schedule {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
   font-size: var(--font-md);
+}
+
+.scheduleItem {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .roster h3,
@@ -312,7 +322,15 @@
 
 .schedule p {
   margin: 0 0 7px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   line-height: 1.65;
+}
+
+.selectionItem p {
+  min-width: 0;
+  white-space: normal;
+  word-break: break-all;
 }
 
 @media (min-width: 761px) {
@@ -351,19 +369,9 @@
     grid-row: 3;
   }
 
-  :global(.application__event--project) .schedule {
-    grid-column: 2 / -1;
-    grid-row: 3;
-  }
-
   :global(.application__event--band) .roster {
     grid-column: 3 / -1;
     grid-row: 2;
-  }
-
-  :global(.application__event--band) .schedule {
-    grid-column: 2 / -1;
-    grid-row: 3;
   }
 }
 
@@ -393,12 +401,11 @@
     column-gap: 0.75rem;
   }
 
-  :global(.application__event--project) .schedule {
-    border-top: 0;
+  .schedule:has(> .selectionItem:only-child) {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   :global(.application__event--project) :global(.application__status) {
     margin-top: 8px;
   }
-
 }

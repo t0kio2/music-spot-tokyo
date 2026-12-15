@@ -271,7 +271,7 @@
 /* 募集状況・申込み: /09_募集状況・申込み.html 準拠 */
 .application__event {
   display: grid;
-  grid-template-columns: 166px minmax(225px, 1fr) minmax(175px, 0.8fr) minmax(210px, 0.9fr);
+  grid-template-columns: 166px minmax(225px, 1fr) minmax(210px, 0.9fr);
   gap: 13px;
   align-items: stretch;
   padding: 14px;
@@ -342,6 +342,7 @@
 }
 .application__details-list {
   display: grid;
+  align-content: start;
   gap: 6px;
   margin: 13px 0 0;
   font-size: var(--font-md);
@@ -917,6 +918,32 @@
   padding-top: 0.55rem;
   border-top: 0;
 }
+.precautions__changes {
+  margin: 0 1rem 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--cyan);
+  color: #fff;
+  font-size: var(--font-md);
+  line-height: 1.75;
+}
+.precautions__panel:nth-child(even) .precautions__changes {
+  border-top-color: var(--pink);
+}
+.precautions__changes h3 {
+  margin: 0 0 0.45rem;
+  color: var(--gold);
+  font-size: var(--font-md);
+}
+.precautions__changes p {
+  margin: 0.25rem 0 0;
+}
+.precautions__changes strong,
+.precautions__changes span {
+  display: block;
+}
+.precautions__changes strong {
+  font-weight: 600;
+}
 .precautions__panel li {
   padding-left: 0.2rem;
   color: #fff;
@@ -1022,7 +1049,7 @@
 }
 @media (max-width: 1000px) and (min-width: 761px) {
   .application__event {
-    grid-template-columns: 8rem minmax(13rem, 1fr) minmax(10rem, 0.8fr) minmax(14rem, 0.9fr);
+    grid-template-columns: 8rem minmax(13rem, 1fr) minmax(14rem, 0.9fr);
   }
 }
 @media (max-width: 760px) {
