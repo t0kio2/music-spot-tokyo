@@ -161,7 +161,7 @@
 }
 
 :global(.archive__hero).hero {
-  min-height: var(--feature-hero-height);
+  min-height: 12rem;
   overflow: hidden;
   padding: 1.8rem var(--content-gutter) 1.8rem;
   background-image:
