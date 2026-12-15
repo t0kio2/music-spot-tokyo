@@ -58,8 +58,8 @@ interface ArticleCategoryRecord {
 
 const ARTICLE_CATEGORIES: ArticleCategory[] = [
   { id: "5OrxeFJ3fp", name: "MuSTについて" },
-  { id: "Ht-DSAgUZE", name: "楽器・演奏の楽しみ方" },
-  { id: "3Xenf84pUC", name: "音楽仲間・居場所づくり" },
+  { id: "Ht-DSAgUZE", name: "演奏の楽しみ方" },
+  { id: "3Xenf84pUC", name: "音楽仲間づくり" },
   { id: "f24XJBM0qB", name: "活動報告" },
 ];
 
