@@ -917,6 +917,32 @@
   padding-top: 0.55rem;
   border-top: 0;
 }
+.precautions__changes {
+  margin: 0 1rem 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--cyan);
+  color: #fff;
+  font-size: var(--font-md);
+  line-height: 1.75;
+}
+.precautions__panel:nth-child(even) .precautions__changes {
+  border-top-color: var(--pink);
+}
+.precautions__changes h3 {
+  margin: 0 0 0.45rem;
+  color: var(--gold);
+  font-size: var(--font-md);
+}
+.precautions__changes p {
+  margin: 0.25rem 0 0;
+}
+.precautions__changes strong,
+.precautions__changes span {
+  display: block;
+}
+.precautions__changes strong {
+  font-weight: 600;
+}
 .precautions__panel li {
   padding-left: 0.2rem;
   color: #fff;
