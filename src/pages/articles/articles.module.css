@@ -75,13 +75,6 @@
   min-width: 0;
 }
 
-.categoryContent small {
-  color: var(--muted);
-  font-size: 0.68rem;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
 .categories a[aria-current="page"] {
   color: #fff;
   border-color: var(--cyan);
@@ -165,14 +158,6 @@
   .categories > a:first-child {
     grid-column: 1 / -1;
     align-items: center;
-  }
-
-  .categoryContent small {
-    display: block;
-  }
-
-  .categoryContent {
-    white-space: normal;
   }
 
   .categoryHeading {

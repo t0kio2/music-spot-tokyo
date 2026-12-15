@@ -271,7 +271,7 @@
 /* 募集状況・申込み: /09_募集状況・申込み.html 準拠 */
 .application__event {
   display: grid;
-  grid-template-columns: 166px minmax(225px, 1fr) minmax(175px, 0.8fr) minmax(210px, 0.9fr);
+  grid-template-columns: 166px minmax(225px, 1fr) minmax(210px, 0.9fr);
   gap: 13px;
   align-items: stretch;
   padding: 14px;
@@ -342,6 +342,7 @@
 }
 .application__details-list {
   display: grid;
+  align-content: start;
   gap: 6px;
   margin: 13px 0 0;
   font-size: var(--font-md);
@@ -1048,7 +1049,7 @@
 }
 @media (max-width: 1000px) and (min-width: 761px) {
   .application__event {
-    grid-template-columns: 8rem minmax(13rem, 1fr) minmax(10rem, 0.8fr) minmax(14rem, 0.9fr);
+    grid-template-columns: 8rem minmax(13rem, 1fr) minmax(14rem, 0.9fr);
   }
 }
 @media (max-width: 760px) {

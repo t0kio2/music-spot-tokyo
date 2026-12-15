@@ -25,7 +25,7 @@ const getCategoryIcon = (name: string) => {
           <span class={styles.categoryHeading}>すべての記事</span>
         </span>
       </a>
-      {categories.map((category, index) => (
+      {categories.map((category) => (
         <a
           href={`/articles/?category=${encodeURIComponent(category.id)}`}
           data-category-filter={category.id}
