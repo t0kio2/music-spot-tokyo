@@ -3,7 +3,7 @@ import Icon from "./Icon.astro";
 import styles from "./FeaturePanel.module.css";
 import ActionLink from "./ActionLink.astro";
 
-type IconName = "music" | "chart";
+type IconName = "music" | "play";
 
 interface Props {
   variant: "song" | "activity";
@@ -21,7 +21,7 @@ const hasActions = Astro.slots.has("actions");
   <div class={styles.panelContent}>
     <h2 class={styles.heading}>
       <span class={styles.icon} aria-hidden="true">
-        <Icon name={icon} className={icon === "chart" ? styles.chartIcon : undefined} />
+        <Icon name={icon} />
       </span>
       {title}
     </h2>

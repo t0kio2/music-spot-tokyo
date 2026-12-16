@@ -1,7 +1,7 @@
 .tabs {
   display: flex;
   width: calc(100% - (2 * var(--content-gutter)));
-  margin: 1.5rem auto 0;
+  margin: 3rem auto 0;
   overflow: hidden;
   border: 1px solid var(--border-medium);
   border-radius: var(--radius-sm);
@@ -37,7 +37,7 @@
 @media (max-width: 760px) {
   .tabs {
     width: calc(100% - (2 * var(--content-gutter)));
-    margin-top: 1.1rem;
+    margin-top: 2.2rem;
   }
 
   .tab {

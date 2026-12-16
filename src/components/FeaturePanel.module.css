@@ -84,11 +84,6 @@
   stroke-width: 1.8;
 }
 
-.feature h2 svg.chartIcon {
-  fill: currentColor;
-  stroke: none;
-}
-
 .activity h2 > span {
   color: var(--cyan);
 }
