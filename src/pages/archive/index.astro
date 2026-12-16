@@ -31,7 +31,7 @@ const years = [...new Set(archives.map((live) => getDateYear(live.event_date)))]
 const archivePageSize = 6;
 ---
 
-<Layout>
+<Layout title="過去のライブ" useCmsContent={false}>
   <div class="archive">
     <PageHero
       className="archive__hero"
